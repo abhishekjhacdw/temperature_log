@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "showLoginCredentials": false,
+  "seed": {
+    "enabled": true,
+    "workdir": "backend",
+    "command": "python -m api.seed_demo_data"
+  },
+  "processes": [
+    {
+      "type": "fastapi",
+      "name": "backend",
+      "workdir": "backend",
+      "entrypoint": "api.main:app",
+      "healthPath": "/api/health",
+      "env": {
+        "AUTH_MODE": "dev",
+        "APP_ENV": "local"
+      }
+    },
+    {
+      "type": "react",
+      "name": "frontend",
+      "workdir": "frontend",
+      "command": "npm run dev"
+    }
+  ]
+}
