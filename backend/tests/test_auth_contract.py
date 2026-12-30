@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import importlib
 from collections.abc import Iterator
+from unittest import TestCase
 
 import pytest
 from fastapi.testclient import TestClient
+
+CHECK = TestCase()
 
 
 @pytest.fixture(name="client")
@@ -29,8 +32,8 @@ def test_ac_auth_001_health_returns_dev_auth_mode(client: TestClient) -> None:
     """
     response = client.get("/api/health")
 
-    assert response.status_code == 200
-    assert response.json() == {"status": "ok", "auth_mode": "dev"}
+    CHECK.assertEqual(response.status_code, 200)
+    CHECK.assertEqual(response.json(), {"status": "ok", "auth_mode": "dev"})
 
 
 def test_ac_auth_002_config_is_public_and_me_has_every_app_role(client: TestClient) -> None:
@@ -43,10 +46,10 @@ def test_ac_auth_002_config_is_public_and_me_has_every_app_role(client: TestClie
     config_response = client.get("/api/auth/config")
     me_response = client.get("/api/auth/me")
 
-    assert config_response.status_code == 200
-    assert config_response.json() == {"auth_mode": "dev"}
-    assert me_response.status_code == 200
-    assert me_response.json()["roles"] == list(APP_ROLES)
+    CHECK.assertEqual(config_response.status_code, 200)
+    CHECK.assertEqual(config_response.json(), {"auth_mode": "dev"})
+    CHECK.assertEqual(me_response.status_code, 200)
+    CHECK.assertEqual(me_response.json()["roles"], list(APP_ROLES))
 
 
 def test_ac_auth_001_cors_uses_app_base_url_origin_only(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -77,5 +80,8 @@ def test_ac_auth_001_cors_uses_app_base_url_origin_only(monkeypatch: pytest.Monk
             },
         )
 
-    assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:5173"
-    assert "access-control-allow-origin" not in denied_response.headers
+    CHECK.assertEqual(
+        response.headers["access-control-allow-origin"],
+        "http://127.0.0.1:5173",
+    )
+    CHECK.assertNotIn("access-control-allow-origin", denied_response.headers)

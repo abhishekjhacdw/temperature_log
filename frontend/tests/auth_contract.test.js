@@ -14,7 +14,7 @@ test('AC-AUTH-003 loads sign-in mode from config and keeps callback outside Requ
    * AC-AUTH-003 verifies config loading and callback routing.
    */
   const provider = read('src/auth/AuthProvider.tsx')
-  const entry = read('src/main.jsx')
+  const entry = read('src/App.jsx')
 
   expect(provider).toContain("fetch('/api/auth/config'")
   expect(entry.indexOf("path === '/auth/callback'")).toBeGreaterThan(-1)
@@ -26,7 +26,7 @@ test('AC-AUTH-004 protects non-callback screens and exposes sign out through use
    * run_id=4806e30d16934960ba50314e0965a0df task_id=TASK-AUTH-000
    * AC-AUTH-004 verifies RequireAuth coverage and sign-out wiring.
    */
-  const entry = read('src/main.jsx')
+  const entry = read('src/App.jsx')
 
   expect(entry).toContain("import { RequireAuth } from './auth/RequireAuth'")
   expect(entry).toContain("const { signOut, user } = useAuth()")
