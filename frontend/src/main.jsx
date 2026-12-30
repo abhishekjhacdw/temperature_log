@@ -3,7 +3,8 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { AuthProvider } from './auth/AuthProvider'
-import './styles.css'
+import './styles/tokens.css'
+import './styles/components.css'
 
 function Root() {
   return (
