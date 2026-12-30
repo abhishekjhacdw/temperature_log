@@ -1,0 +1,178 @@
+{
+  "feature": "FEAT-000 Foundation",
+  "runId": "4806e30d16934960ba50314e0965a0df",
+  "taskId": "TASK-005",
+  "conversionRecords": [
+    {
+      "id": "CONV-FOUNDATION-001",
+      "staffName": "Maya Chen",
+      "sourceValue": "68.00",
+      "sourceUnit": "F",
+      "convertedValue": "20.00",
+      "convertedUnit": "C",
+      "createdAt": "2026-03-04T13:15:00Z",
+      "metadata": {
+        "facility": "North Line Packaging",
+        "area": "Finished goods cooler",
+        "instrument": "Wall sensor T-18",
+        "shift": "Day"
+      }
+    },
+    {
+      "id": "CONV-FOUNDATION-002",
+      "staffName": "Jordan Rivera",
+      "sourceValue": "4.00",
+      "sourceUnit": "C",
+      "convertedValue": "39.20",
+      "convertedUnit": "F",
+      "createdAt": "2026-03-04T14:05:00Z",
+      "metadata": {
+        "facility": "West Assembly",
+        "area": "Adhesive storage",
+        "instrument": "Handheld probe HP-7",
+        "shift": "Day"
+      }
+    },
+    {
+      "id": "CONV-FOUNDATION-003",
+      "staffName": "Nora Okafor",
+      "sourceValue": "185.00",
+      "sourceUnit": "F",
+      "convertedValue": "85.00",
+      "convertedUnit": "C",
+      "createdAt": "2026-03-05T02:40:00Z",
+      "metadata": {
+        "facility": "South Heat Treat",
+        "area": "Quench tank inlet",
+        "instrument": "Process display PD-42",
+        "shift": "Night"
+      }
+    },
+    {
+      "id": "CONV-FOUNDATION-004",
+      "staffName": "Eli Morgan",
+      "sourceValue": "-18.00",
+      "sourceUnit": "C",
+      "convertedValue": "-0.40",
+      "convertedUnit": "F",
+      "createdAt": "2026-03-05T09:30:00Z",
+      "metadata": {
+        "facility": "Central Cold Storage",
+        "area": "Blast freezer bay 2",
+        "instrument": "Rack sensor RS-3",
+        "shift": "Morning"
+      }
+    }
+  ],
+  "formatExamples": [
+    {
+      "id": "FORMAT-FOUNDATION-DATE-001",
+      "function": "date",
+      "input": "2026-01-04",
+      "output": "Jan 4, 2026"
+    },
+    {
+      "id": "FORMAT-FOUNDATION-DATE-002",
+      "function": "date",
+      "input": "2027-01-04",
+      "output": "Jan 4, 2027"
+    },
+    {
+      "id": "FORMAT-FOUNDATION-DATETIME-001",
+      "function": "dateTime",
+      "input": 1799055000000,
+      "output": "Jan 4, 2027, 9:30 AM UTC"
+    },
+    {
+      "id": "FORMAT-FOUNDATION-PERIOD-001",
+      "function": "period",
+      "input": [
+        2027,
+        1
+      ],
+      "output": "Q1 2027"
+    }
+  ],
+  "scenarios": {
+    "FAC-001": {
+      "name": "Preview contract starts the authenticated foundation app",
+      "requiredRole": "user",
+      "previewContract": {
+        "fastapi": {
+          "workdir": "backend",
+          "entrypoint": "api.main:app",
+          "healthPath": "/api/health"
+        },
+        "react": {
+          "workdir": "frontend",
+          "command": "npm run dev"
+        }
+      },
+      "seedRecordIds": []
+    },
+    "FAC-002": {
+      "name": "Health endpoint reports service status and active authentication mode",
+      "endpoint": "/api/health",
+      "expectedResponseFields": {
+        "status": "ok",
+        "auth_mode": "active Auth Kit mode"
+      },
+      "seedRecordIds": []
+    },
+    "FAC-003": {
+      "name": "Temperature converter shell renders shared foundation UI and exact formats",
+      "route": "/",
+      "screen": "temperature-converter",
+      "visibleText": [
+        "Facilities Temperature Converter",
+        "Convert a temperature reading",
+        "Temperature conversion",
+        "Last 20 conversions"
+      ],
+      "sharedComponents": [
+        "Button",
+        "Tag",
+        "Table",
+        "Panel",
+        "Filters bar",
+        "Tabs",
+        "Metric card",
+        "Notice",
+        "Error",
+        "Empty",
+        "Dialog"
+      ],
+      "styleImports": [
+        "frontend/src/styles/tokens.css",
+        "frontend/src/styles/components.css"
+      ],
+      "formatExampleIds": [
+        "FORMAT-FOUNDATION-DATE-001",
+        "FORMAT-FOUNDATION-DATE-002",
+        "FORMAT-FOUNDATION-DATETIME-001",
+        "FORMAT-FOUNDATION-PERIOD-001"
+      ],
+      "seedRecordIds": []
+    },
+    "FAC-004": {
+      "name": "Conversion seed data is realistic, database-backed, and idempotent",
+      "seedCommand": "python -m api.seed_demo_data",
+      "databaseModes": [
+        "SQLite fallback when DATABASE_URL is absent",
+        "PostgreSQL when DATABASE_URL is set"
+      ],
+      "seedRecordIds": [
+        "CONV-FOUNDATION-001",
+        "CONV-FOUNDATION-002",
+        "CONV-FOUNDATION-003",
+        "CONV-FOUNDATION-004"
+      ],
+      "forbiddenUserVisibleLabels": [
+        "sample",
+        "demo",
+        "preview"
+      ],
+      "idempotencyExpectation": "Rerunning the seed command leaves one row per seed identity."
+    }
+  }
+}
