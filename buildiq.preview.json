@@ -4,7 +4,8 @@
   "seed": {
     "enabled": true,
     "workdir": "backend",
-    "command": "python -m api.seed_demo_data"
+    "command": "python -m api.seed_demo_data",
+    "showLoginCredentials": false
   },
   "processes": [
     {
