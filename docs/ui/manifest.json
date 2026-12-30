@@ -1,0 +1,29 @@
+{
+  "source_sha256": "7259ef546e39cd9f41c843f66fbdbfb10f94e95d7ae3f508359742a4afbbc67f",
+  "files": [
+    {
+      "path": "components.css",
+      "size": 8077
+    },
+    {
+      "path": "digest.md",
+      "size": 743
+    },
+    {
+      "path": "screens/temperature-converter.html",
+      "size": 4154
+    },
+    {
+      "path": "screens/temperature-converter.png",
+      "size": 142716
+    },
+    {
+      "path": "tokens.css",
+      "size": 2838
+    },
+    {
+      "path": "ui-contract.json",
+      "size": 2339
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "source_sha256": "7259ef546e39cd9f41c843f66fbdbfb10f94e95d7ae3f508359742a4afbbc67f",
+  "fallback": false,
+  "personas": [],
+  "nav": [],
+  "screens": [
+    {
+      "key": "temperature-converter",
+      "name": "Temperature converter",
+      "tab": null,
+      "personas": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Convert a temperature reading"
+        },
+        {
+          "level": 3,
+          "text": "Temperature conversion"
+        },
+        {
+          "level": 3,
+          "text": "Last 20 conversions"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Staff name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Temperature value",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Conversion direction",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Select a direction",
+            "Celsius to Fahrenheit",
+            "Fahrenheit to Celsius"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Convert temperature",
+          "element": "button",
+          "classes": [
+            "btn-primary",
+            "btn-block"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Last 20 conversions",
+          "columns": [
+            "Staff name",
+            "Source value",
+            "Source unit",
+            "Converted value",
+            "Converted unit"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    }
+  ],
+  "dialogs": [],
+  "formats": {
+    "examples": [
+      {
+        "fn": "date",
+        "input": "2026-01-04",
+        "output": "Jan 4, 2026"
+      },
+      {
+        "fn": "date",
+        "input": "2027-01-04",
+        "output": "Jan 4, 2027"
+      },
+      {
+        "fn": "dateTime",
+        "input": 1799055000000,
+        "output": "Jan 4, 2027, 9:30 AM UTC"
+      },
+      {
+        "fn": "period",
+        "input": [
+          2027,
+          1
+        ],
+        "output": "Q1 2027"
+      }
+    ]
+  },
+  "fonts": {
+    "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  },
+  "prototype_only": []
+}

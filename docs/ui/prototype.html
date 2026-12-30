@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<!--
+Assumption: The PRD placeholder [PERSON_1] refers to Fahrenheit, based on the stated Celsius-to-U.S. facilities temperature conversion context.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facilities Temperature Converter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-code: ui-monospace, 'SF Mono', Menlo, monospace;
+      --font-heading-weight: 600;
+      --font-body-size: 15px;
+      --font-body-line: 1.55;
+      --font-button-size: 14px;
+      --font-card-body-size: 13px;
+      --font-caption-size: 11px;
+      --space-1: 4.6px;
+      --space-2: 9.2px;
+      --space-3: 13.8px;
+      --space-4: 18.4px;
+      --space-6: 27.6px;
+      --space-8: 36.8px;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 7px;
+      --border-width: 1px;
+      --focus-width: 2px;
+      --target-min: 44px;
+      --content-max: 1200px;
+      --reading-max: 720px;
+      --shadow-color: light-dark(rgba(15, 52, 65, 0.12), rgba(0, 0, 0, 0.45));
+      --shadow-sm: 0 1px 2px var(--shadow-color);
+      --shadow-md: 0 4px 14px var(--shadow-color);
+      --shadow-lg: 0 14px 34px var(--shadow-color);
+      --color-bg: light-dark(#f5f8fa, #081113);
+      --color-surface: light-dark(#ffffff, #101a1d);
+      --color-surface-raised: light-dark(#ffffff, #152226);
+      --color-surface-subtle: light-dark(#edf4f6, #0d171a);
+      --color-text: light-dark(#10252b, #edf7f9);
+      --color-text-muted: light-dark(#526970, #a9bcc2);
+      --color-text-inverse: light-dark(#ffffff, #061012);
+      --color-divider: light-dark(#d6e2e6, #2c3e44);
+      --color-border-strong: light-dark(#aebfc5, #526970);
+      --color-accent-100: light-dark(#d9f6f2, #082c2d);
+      --color-accent-200: light-dark(#abe9e2, #0d4243);
+      --color-accent-300: light-dark(#72d6ce, #116061);
+      --color-accent-500: light-dark(#087f83, #35c8c7);
+      --color-accent-700: light-dark(#075f64, #8be7e2);
+      --color-accent-900: light-dark(#053d42, #cff8f5);
+      --color-accent: var(--color-accent-500);
+      --color-success-100: light-dark(#dff6e9, #0d2818);
+      --color-success-200: light-dark(#b9e9cd, #174126);
+      --color-success-500: light-dark(#248a4d, #59c983);
+      --color-success-700: light-dark(#176637, #a9e8bf);
+      --color-success-900: light-dark(#0e3f23, #dff6e9);
+      --color-success: var(--color-success-500);
+      --color-error-100: light-dark(#fde4e4, #3a1114);
+      --color-error-200: light-dark(#fac0c0, #5a1b20);
+      --color-error-500: light-dark(#bd3037, #ff7c82);
+      --color-error-700: light-dark(#8c2027, #ffc2c5);
+      --color-error-900: light-dark(#58141a, #fde4e4);
+      --color-error: var(--color-error-500);
+      --color-warning-100: light-dark(#fff0cc, #352403);
+      --color-warning-200: light-dark(#f8d989, #553a06);
+      --color-warning-500: light-dark(#a46605, #f3bd42);
+      --color-warning-700: light-dark(#744800, #f8dda0);
+      --color-warning-900: light-dark(#452b00, #fff0cc);
+      --color-warning: var(--color-warning-500);
+      --color-info-100: light-dark(#e0ecff, #10213e);
+      --color-info-200: light-dark(#bdd5ff, #18375f);
+      --color-info-500: light-dark(#3268b8, #82b3ff);
+      --color-info-700: light-dark(#214d8b, #c2daff);
+      --color-info-900: light-dark(#153158, #e0ecff);
+      --color-info: var(--color-info-500);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--font-body-size);
+      line-height: var(--font-body-line);
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+    a { color: var(--color-accent); }
+    :focus-visible { outline: var(--focus-width) solid var(--color-accent); outline-offset: var(--focus-width); }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: var(--space-3);
+      inset-block-start: var(--space-3);
+      z-index: 20;
+      transform: translateY(-140%);
+      background: var(--color-surface-raised);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-divider);
+      border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-3);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      border-block-end: var(--border-width) solid var(--color-divider);
+      background: var(--color-surface);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: var(--content-max);
+      margin-inline: auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .brand { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+    .brand-mark {
+      width: var(--target-min);
+      height: var(--target-min);
+      border-radius: var(--radius-lg);
+      display: grid;
+      place-items: center;
+      background: var(--color-accent-100);
+      color: var(--color-accent-700);
+      border: var(--border-width) solid var(--color-accent-200);
+      flex: 0 0 auto;
+    }
+    .brand h1 {
+      font-family: var(--font-heading);
+      font-weight: var(--font-heading-weight);
+      font-size: 20px;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--color-text);
+    }
+    .brand p { margin: 0; color: var(--color-text-muted); font-size: var(--font-card-body-size); }
+    .topbar-actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: end; }
+    main {
+      width: 100%;
+      max-width: var(--content-max);
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-4) var(--space-8);
+      flex: 1;
+    }
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      line-height: 1.16;
+      font-weight: var(--font-heading-weight);
+      margin: 0;
+    }
+    h3, .card-title {
+      font-family: var(--font-heading);
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: var(--font-heading-weight);
+      margin: 0;
+    }
+    h4 { font-family: var(--font-heading); font-size: 20px; line-height: 1.25; font-weight: var(--font-heading-weight); margin: 0; }
+    .screen-stack { display: grid; gap: var(--space-6); }
+    .hero {
+      display: grid;
+      gap: var(--space-2);
+      max-width: var(--reading-max);
+    }
+    .hero p { margin: 0; color: var(--color-text-muted); }
+    .layout-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); align-items: start; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      border: var(--border-width) solid var(--color-divider);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--color-text);
+    }
+    .card-kicker {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: var(--font-caption-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: var(--font-heading-weight);
+    }
+    .card-body { margin: 0; color: var(--color-text-muted); font-size: var(--font-card-body-size); }
+    .card-meta { margin: 0; color: var(--color-text-muted); font-size: var(--font-card-body-size); }
+    .panel-surface { background: var(--color-surface); box-shadow: var(--shadow-sm); }
+    .form-grid { display: grid; gap: var(--space-3); }
+    .field { display: grid; gap: var(--space-1); }
+    label { font-weight: var(--font-heading-weight); color: var(--color-text); }
+    .field-hint { color: var(--color-text-muted); font-size: var(--font-card-body-size); }
+    input, select {
+      width: 100%;
+      min-height: var(--target-min);
+      padding: var(--space-2) var(--space-3);
+      border: var(--border-width) solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-raised);
+      color: var(--color-text);
+      font: inherit;
+    }
+    input:hover, select:hover { border-color: var(--color-accent-700); }
+    input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--color-error); }
+    .field-error { color: var(--color-error); font-size: var(--font-card-body-size); min-height: 1.2em; }
+    .btn-primary, .btn-secondary, .btn-ghost, .btn-icon {
+      min-height: var(--target-min);
+      border-radius: var(--radius-md);
+      border: var(--border-width) solid transparent;
+      padding: var(--space-2) var(--space-3);
+      font-family: var(--font-body);
+      font-size: var(--font-button-size);
+      line-height: 1.2;
+      font-weight: var(--font-heading-weight);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      cursor: pointer;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn-primary { background: var(--color-accent); color: var(--color-text-inverse); border-color: var(--color-accent); }
+    .btn-primary:hover { background: var(--color-accent-700); border-color: var(--color-accent-700); }
+    .btn-secondary { background: var(--color-surface-raised); color: var(--color-text); border-color: var(--color-divider); }
+    .btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent-700); }
+    .btn-ghost { background: transparent; color: var(--color-text); border-color: transparent; }
+    .btn-ghost:hover { background: var(--color-surface-subtle); }
+    .btn-block { width: 100%; }
+    .btn-icon { width: var(--target-min); padding: var(--space-2); background: var(--color-surface-raised); color: var(--color-text); border-color: var(--color-divider); }
+    .result-card {
+      border-color: var(--color-success-200);
+      background: var(--color-success-100);
+      color: var(--color-success-900);
+    }
+    .result-value { font-size: 32px; line-height: 1.1; font-weight: var(--font-heading-weight); font-variant-numeric: tabular-nums; color: var(--color-success-900); }
+    .alert {
+      border: var(--border-width) solid var(--color-error-200);
+      border-radius: var(--radius-md);
+      background: var(--color-error-100);
+      color: var(--color-error-900);
+      padding: var(--space-3);
+      display: flex;
+      gap: var(--space-2);
+      align-items: flex-start;
+    }
+    .alert[hidden], .result-card[hidden] { display: none; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      border-radius: var(--radius-sm);
+      border: var(--border-width) solid var(--color-info-200);
+      background: var(--color-info-100);
+      color: var(--color-info-900);
+      padding: var(--space-1) var(--space-2);
+      font-size: var(--font-card-body-size);
+      font-weight: var(--font-heading-weight);
+      white-space: nowrap;
+    }
+    .tag-neutral { border-color: var(--color-divider); background: var(--color-surface-subtle); color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; border: var(--border-width) solid var(--color-divider); border-radius: var(--radius-md); background: var(--color-surface); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: var(--space-2) var(--space-3); text-align: start; border-block-end: var(--border-width) solid var(--color-divider); vertical-align: top; }
+    th { color: var(--color-text-muted); font-size: var(--font-card-body-size); font-weight: var(--font-heading-weight); background: var(--color-surface-subtle); }
+    tbody tr:hover { background: var(--color-surface-subtle); }
+    tbody tr:last-child td { border-block-end: 0; }
+    .unit { color: var(--color-text-muted); }
+    .empty-state { padding: var(--space-4); color: var(--color-text-muted); text-align: center; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    @media (min-width: 48em) {
+      .layout-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+      .topbar-inner { padding-inline: var(--space-6); }
+      main { padding-inline: var(--space-6); }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" aria-label="Facilities Temperature Converter">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"></path><path d="M12 18h.01"></path></svg>
+          </div>
+          <div>
+            <h1>Facilities Temperature Converter</h1>
+            <p>Internal shared access · role: user</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="tag tag-neutral">Internal network tool</span>
+          <button type="button" class="btn-secondary" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">Dark theme</button>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1"></main>
+  </div>
+
+  <script type="application/json" id="buildiq-prototype-meta">{"prototype_only": []}</script>
+  <script>
+    (function () {
+      'use strict';
+
+      var unitC = 'Celsius';
+      var unitF = 'Fahrenheit';
+      var main = document.getElementById('main-content');
+      var themeToggle = document.getElementById('theme-toggle');
+      var serviceAvailable = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+      var lastFocused = null;
+      var activeScreen = 'temperature-converter';
+      var records = [
+        { staffName: 'Jordan Lee', sourceValue: 22.0, sourceUnit: unitC, convertedValue: 71.6, convertedUnit: unitF },
+        { staffName: 'Morgan Patel', sourceValue: 68.0, sourceUnit: unitF, convertedValue: 20.0, convertedUnit: unitC },
+        { staffName: 'Alex Rivera', sourceValue: 5.0, sourceUnit: unitC, convertedValue: 41.0, convertedUnit: unitF },
+        { staffName: 'Taylor Brooks', sourceValue: 77.0, sourceUnit: unitF, convertedValue: 25.0, convertedUnit: unitC },
+        { staffName: 'Casey Nguyen', sourceValue: 18.5, sourceUnit: unitC, convertedValue: 65.3, convertedUnit: unitF },
+        { staffName: 'Riley Carter', sourceValue: 59.0, sourceUnit: unitF, convertedValue: 15.0, convertedUnit: unitC },
+        { staffName: 'Jamie Wilson', sourceValue: 30.0, sourceUnit: unitC, convertedValue: 86.0, convertedUnit: unitF },
+        { staffName: 'Avery Kim', sourceValue: 50.0, sourceUnit: unitF, convertedValue: 10.0, convertedUnit: unitC },
+        { staffName: 'Drew Martinez', sourceValue: 12.0, sourceUnit: unitC, convertedValue: 53.6, convertedUnit: unitF },
+        { staffName: 'Sam Johnson', sourceValue: 95.0, sourceUnit: unitF, convertedValue: 35.0, convertedUnit: unitC },
+        { staffName: 'Quinn Davis', sourceValue: 2.0, sourceUnit: unitC, convertedValue: 35.6, convertedUnit: unitF },
+        { staffName: 'Robin Clark', sourceValue: 104.0, sourceUnit: unitF, convertedValue: 40.0, convertedUnit: unitC },
+        { staffName: 'Skyler Moore', sourceValue: 24.5, sourceUnit: unitC, convertedValue: 76.1, convertedUnit: unitF },
+        { staffName: 'Harper White', sourceValue: 41.0, sourceUnit: unitF, convertedValue: 5.0, convertedUnit: unitC },
+        { staffName: 'Emerson Hall', sourceValue: 16.0, sourceUnit: unitC, convertedValue: 60.8, convertedUnit: unitF },
+        { staffName: 'Finley Green', sourceValue: 82.4, sourceUnit: unitF, convertedValue: 28.0, convertedUnit: unitC },
+        { staffName: 'Rowan Young', sourceValue: 27.0, sourceUnit: unitC, convertedValue: 80.6, convertedUnit: unitF },
+        { staffName: 'Parker King', sourceValue: 32.0, sourceUnit: unitF, convertedValue: 0.0, convertedUnit: unitC },
+        { staffName: 'Reese Scott', sourceValue: 21.0, sourceUnit: unitC, convertedValue: 69.8, convertedUnit: unitF },
+        { staffName: 'Kendall Adams', sourceValue: 73.4, sourceUnit: unitF, convertedValue: 23.0, convertedUnit: unitC }
+      ];
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+        });
+      }
+
+      function formatNumber(value) {
+        return new Intl.NumberFormat('en-US', { maximumFractionDigits: 1, minimumFractionDigits: Number.isInteger(value) ? 0 : 1 }).format(value);
+      }
+
+      function unitSymbol(unit) {
+        return unit === unitC ? '°C' : '°F';
+      }
+
+      function convertTemperature(value, direction) {
+        if (direction === 'c-to-f') {
+          return { sourceUnit: unitC, convertedUnit: unitF, convertedValue: (value * 9 / 5) + 32 };
+        }
+        return { sourceUnit: unitF, convertedUnit: unitC, convertedValue: (value - 32) * 5 / 9 };
+      }
+
+      function renderTableRows() {
+        if (!records.length) {
+          return '<tr><td colspan="5"><div class="empty-state">No conversions are available yet.</div></td></tr>';
+        }
+        return records.slice(0, 20).map(function (record) {
+          return '<tr>' +
+            '<td>' + escapeHtml(record.staffName) + '</td>' +
+            '<td>' + escapeHtml(formatNumber(record.sourceValue)) + ' <span class="unit">' + unitSymbol(record.sourceUnit) + '</span></td>' +
+            '<td>' + escapeHtml(record.sourceUnit) + '</td>' +
+            '<td>' + escapeHtml(formatNumber(record.convertedValue)) + ' <span class="unit">' + unitSymbol(record.convertedUnit) + '</span></td>' +
+            '<td>' + escapeHtml(record.convertedUnit) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function renderScreen() {
+        activeScreen = 'temperature-converter';
+        main.innerHTML = '<section class="screen-stack" data-screen="temperature-converter" aria-labelledby="page-title">' +
+          '<div class="hero">' +
+            '<h2 id="page-title">Convert a temperature reading</h2>' +
+            '<p>Enter a staff name, a numeric temperature value, and a conversion direction. The converted result appears on this page and is added to the shared last-20 list.</p>' +
+          '</div>' +
+          '<div class="alert" id="connection-alert" role="alert" hidden>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>' +
+            '<div><strong>Connection error.</strong> The app is unavailable due to a network or service failure. A conversion will not be saved while the app is unavailable.</div>' +
+          '</div>' +
+          '<div class="layout-grid">' +
+            '<section class="card panel-surface" aria-labelledby="form-title">' +
+              '<p class="card-kicker">One-page form</p>' +
+              '<h3 class="card-title" id="form-title">Temperature conversion</h3>' +
+              '<p class="card-body">Staff name is the only personal field requested.</p>' +
+              '<form id="conversion-form" class="form-grid" novalidate>' +
+                '<div class="field">' +
+                  '<label for="staff-name">Staff name</label>' +
+                  '<input id="staff-name" name="staffName" autocomplete="name" required aria-describedby="staff-name-hint staff-name-error">' +
+                  '<div class="field-hint" id="staff-name-hint">Visible to all internal users in the shared recent-conversions list.</div>' +
+                  '<div class="field-error" id="staff-name-error" aria-live="polite"></div>' +
+                '</div>' +
+                '<div class="form-row">' +
+                  '<div class="field">' +
+                    '<label for="temperature-value">Temperature value</label>' +
+                    '<input id="temperature-value" name="temperatureValue" inputmode="decimal" required pattern="^-?[0-9]+(\\.[0-9]+)?$" aria-describedby="temperature-value-hint temperature-value-error">' +
+                    '<div class="field-hint" id="temperature-value-hint">Use numbers only, such as 22 or 71.6.</div>' +
+                    '<div class="field-error" id="temperature-value-error" aria-live="polite"></div>' +
+                  '</div>' +
+                  '<div class="field">' +
+                    '<label for="conversion-direction">Conversion direction</label>' +
+                    '<select id="conversion-direction" name="conversionDirection" required aria-describedby="conversion-direction-error">' +
+                      '<option value="">Select a direction</option>' +
+                      '<option value="c-to-f">Celsius to Fahrenheit</option>' +
+                      '<option value="f-to-c">Fahrenheit to Celsius</option>' +
+                    '</select>' +
+                    '<div class="field-error" id="conversion-direction-error" aria-live="polite"></div>' +
+                  '</div>' +
+                '</div>' +
+                '<button class="btn-primary btn-block" type="submit">Convert temperature</button>' +
+              '</form>' +
+              '<div class="card result-card" id="result-card" role="status" aria-live="polite" hidden>' +
+                '<p class="card-kicker">Converted result</p>' +
+                '<div class="result-value" id="result-value"></div>' +
+                '<p class="card-body" id="result-detail"></p>' +
+                '<p class="card-meta">This tool only converts readings and updates the shared list; it does not create safety-critical alerts or acknowledgment tasks.</p>' +
+              '</div>' +
+            '</section>' +
+            '<section class="card" aria-labelledby="list-title">' +
+              '<p class="card-kicker">Shared recent-conversions list</p>' +
+              '<h3 class="card-title" id="list-title">Last 20 conversions</h3>' +
+              '<p class="card-body">Most recent conversions are shown first. Staff names are visible because everyone on the internal network has the same user access.</p>' +
+              '<div class="table-wrap">' +
+                '<table aria-describedby="recent-list-note">' +
+                  '<thead><tr><th scope="col">Staff name</th><th scope="col">Source value</th><th scope="col">Source unit</th><th scope="col">Converted value</th><th scope="col">Converted unit</th></tr></thead>' +
+                  '<tbody id="recent-rows">' + renderTableRows() + '</tbody>' +
+                '</table>' +
+              '</div>' +
+              '<p class="card-meta" id="recent-list-note">No export or deletion controls are provided. When a new valid conversion is saved after 20 visible items, the oldest visible conversion rolls off the list.</p>' +
+            '</section>' +
+          '</div>' +
+        '</section>';
+        bindScreen();
+        updateConnectionAlert();
+      }
+
+      function setFieldError(field, message) {
+        var input = document.getElementById(field);
+        var error = document.getElementById(field + '-error');
+        if (!input || !error) { return; }
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        error.textContent = message || '';
+      }
+
+      function clearErrors() {
+        setFieldError('staff-name', '');
+        setFieldError('temperature-value', '');
+        setFieldError('conversion-direction', '');
+      }
+
+      function validateForm(form) {
+        clearErrors();
+        var valid = true;
+        var staff = form.staffName.value.trim();
+        var rawTemp = form.temperatureValue.value.trim();
+        var direction = form.conversionDirection.value;
+        var numericPattern = /^-?[0-9]+(\.[0-9]+)?$/;
+        if (!staff) { setFieldError('staff-name', 'Enter a staff name.'); valid = false; }
+        if (!rawTemp) {
+          setFieldError('temperature-value', 'Enter a temperature value.');
+          valid = false;
+        } else if (!numericPattern.test(rawTemp)) {
+          setFieldError('temperature-value', 'Enter a numeric temperature value.');
+          valid = false;
+        }
+        if (!direction) { setFieldError('conversion-direction', 'Select a conversion direction.'); valid = false; }
+        return valid;
+      }
+
+      function bindScreen() {
+        var form = document.getElementById('conversion-form');
+        if (!form) { return; }
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!serviceAvailable) {
+            updateConnectionAlert();
+            return;
+          }
+          if (!validateForm(form)) { return; }
+          var staffName = form.staffName.value.trim();
+          var sourceValue = Number(form.temperatureValue.value.trim());
+          var direction = form.conversionDirection.value;
+          var converted = convertTemperature(sourceValue, direction);
+          var rounded = Math.round(converted.convertedValue * 10) / 10;
+          var record = {
+            staffName: staffName,
+            sourceValue: sourceValue,
+            sourceUnit: converted.sourceUnit,
+            convertedValue: rounded,
+            convertedUnit: converted.convertedUnit
+          };
+          records.unshift(record);
+          records = records.slice(0, 20);
+          document.getElementById('recent-rows').innerHTML = renderTableRows();
+          document.getElementById('result-value').textContent = formatNumber(rounded) + ' ' + unitSymbol(converted.convertedUnit);
+          document.getElementById('result-detail').textContent = formatNumber(sourceValue) + ' ' + unitSymbol(converted.sourceUnit) + ' converted from ' + converted.sourceUnit + ' to ' + converted.convertedUnit + '.';
+          document.getElementById('result-card').hidden = false;
+          form.temperatureValue.value = '';
+          form.temperatureValue.focus();
+        });
+      }
+
+      function updateConnectionAlert() {
+        var alert = document.getElementById('connection-alert');
+        if (!alert) { return; }
+        alert.hidden = serviceAvailable;
+      }
+
+      function setTheme(nextTheme) {
+        var isDark = nextTheme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeToggle.textContent = isDark ? 'Light theme' : 'Dark theme';
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      window.addEventListener('online', function () { serviceAvailable = true; updateConnectionAlert(); });
+      window.addEventListener('offline', function () { serviceAvailable = false; updateConnectionAlert(); });
+
+      function closeDialog() {
+        var dialog = document.querySelector('[data-dialog]');
+        if (dialog && dialog.parentNode) { dialog.parentNode.remove(); }
+        if (lastFocused && typeof lastFocused.focus === 'function') { lastFocused.focus(); }
+        lastFocused = null;
+      }
+
+      var formats = {
+        date: function (isoDate) {
+          var parts = String(isoDate).split('-').map(Number);
+          var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+          return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date);
+        },
+        dateTime: function (epochMs) {
+          return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(epochMs));
+        },
+        period: function (year, quarter) {
+          return 'Q' + String(quarter) + ' ' + String(year);
+        }
+      };
+
+      function refreshMetadata() {
+        window.buildiqPrototype.screens = [{ key: 'temperature-converter', name: 'Temperature converter', tabs: [] }];
+        window.buildiqPrototype.dialogs = [];
+      }
+
+      window.buildiqPrototype = {
+        personas: [],
+        setPersona: function () { refreshMetadata(); renderScreen(); },
+        screens: [{ key: 'temperature-converter', name: 'Temperature converter', tabs: [] }],
+        show: function (screenKey) {
+          closeDialog();
+          if (!screenKey || screenKey === 'temperature-converter') { renderScreen(); }
+        },
+        dialogs: [],
+        openDialog: function () { closeDialog(); },
+        formats: formats
+      };
+
+      renderScreen();
+      refreshMetadata();
+    }());
+  </script>
+</body>
+</html>
