@@ -8,6 +8,8 @@ dependencies = [
   "uvicorn[standard]==0.38.0",
   "PyJWT[crypto]==2.15.1",
   "httpx==0.28.1",
+  "SQLAlchemy==2.0.36",
+  "psycopg[binary]==3.2.3",
 ]
 
 [tool.ruff]
