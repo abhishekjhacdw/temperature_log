@@ -27,11 +27,12 @@ test('AC-AUTH-004 protects non-callback screens and exposes sign out through use
    * AC-AUTH-004 verifies RequireAuth coverage and sign-out wiring.
    */
   const entry = read('src/App.jsx')
+  const shell = read('src/layout/AppShell.jsx')
 
   expect(entry).toContain("import { RequireAuth } from './auth/RequireAuth'")
-  expect(entry).toContain("const { signOut, user } = useAuth()")
-  expect(entry).toContain('void signOut()')
-  expect(entry).toContain('Sign out')
+  expect(shell).toContain("const { signOut, user } = useAuth()")
+  expect(shell).toContain('void signOut()')
+  expect(shell).toContain('Sign out')
 })
 
 test('AC-AUTH-003 keeps the Vite API proxy on the required default backend URL', () => {
